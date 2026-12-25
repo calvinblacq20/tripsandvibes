@@ -248,9 +248,13 @@
     const play = () => { const p = v.play(); if (p) p.catch(() => {}); };
     ['play', 'pause'].forEach(e => v.addEventListener(e, paint));
     b.addEventListener('click', () => { byHand = true; if (v.paused) play(); else v.pause(); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(l => l.forEach(e => {
-      if (e.isIntersecting) { if (!byHand) play(); } else if (!v.paused) v.pause();
-    }), { threshold: 0.15 }).observe(v);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(l => l.forEach(e => {
+        if (e.isIntersecting) { if (!byHand) play(); } else if (!v.paused) v.pause();
+      }), { threshold: 0.15 }).observe(v);
+      /* Fetch it a few screens early, so on a slow connection it is already moving when you get there */
+      new IntersectionObserver((l, early) => { if (l.some(e => e.isIntersecting)) { v.preload = 'auto'; early.disconnect(); } }, { rootMargin: '0px 0px 250% 0px' }).observe(v);
+    }
     paint();
   });
 
