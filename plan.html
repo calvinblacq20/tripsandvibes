@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan Your Trip | Trips &amp; Vibes</title>
+<meta name="description" content="Tell Trips &amp; Vibes where and when you want to go. Send your request by WhatsApp or email.">
+<meta name="theme-color" content="#1e1108">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trips &amp; Vibes">
+<meta property="og:title" content="Plan Your Trip | Trips &amp; Vibes">
+<meta property="og:description" content="Tell Trips &amp; Vibes where and when you want to go. Send your request by WhatsApp or email.">
+<meta property="og:image" content="assets/img/hero-hills.jpg">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<script>
+(function (r) {
+  var web = location.protocol !== 'file:';
+  r.classList.add('js');
+  if (web) ['jomolhari-400', 'anek-bangla-var'].forEach(function (n) {
+    var l = document.createElement('link');
+    l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = ''; l.href = 'assets/fonts/' + n + '.woff2';
+    document.head.appendChild(l);
+  });
+  try {
+    if (sessionStorage.getItem('tv-wipe')) {
+      sessionStorage.removeItem('tv-wipe');
+      if (!web || !('onpagereveal' in window)) r.classList.add('is-wiping');
+    }
+  } catch (e) { /* private mode */ }
+  /* If the site's own scripts never arrive, show everything that waits for them, and the plain list of trips */
+  addEventListener('load', function () {
+    if (r.classList.contains('is-ready')) return;
+    r.classList.remove('js');
+    document.querySelectorAll('noscript').forEach(function (n) {
+      var box = document.createElement('div');
+      box.innerHTML = n.textContent;
+      n.parentNode.replaceChild(box, n);
+    });
+  });
+})(document.documentElement);
+</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+
+<header class="head dark">
+  <a class="head__logo" href="index.html" aria-label="Trips &amp; Vibes, home"><img src="assets/img/logo-white.png" width="607" height="212" alt=""><img src="assets/img/logo-brown.png" width="607" height="212" alt=""></a>
+  <nav class="head__nav" aria-label="Main">
+    <a class="roll" href="index.html"><span data-t="Home">Home</span></a>
+    <a class="roll" href="about.html"><span data-t="About Us">About Us</span></a>
+    <a class="roll" href="destinations.html"><span data-t="Destinations">Destinations</span></a>
+    <a class="roll" href="gallery.html"><span data-t="Gallery">Gallery</span></a>
+  </nav>
+  <div class="head__end">
+    <a class="roll" href="plan.html"><span data-t="Plan Your Trip">Plan Your Trip</span></a>
+    <button class="burger" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu dark" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="menu__veil"></div>
+  <div class="menu__panel">
+    <button class="menu__x" type="button" aria-label="Close the menu"><i></i><i></i></button>
+    <ul>
+      <li><a class="menu__a" href="index.html"><i></i><span>Home</span></a></li>
+      <li><a class="menu__a" href="about.html"><i></i><span>About Us</span></a></li>
+      <li><a class="menu__a" href="destinations.html"><i></i><span>Destinations</span></a></li>
+      <li><a class="menu__a" href="gallery.html"><i></i><span>Gallery</span></a></li>
+      <li><a class="menu__a" aria-current="page" href="plan.html"><i></i><span>Plan Your Trip</span></a></li>
+    </ul>
+  </div>
+</div>
+
+<main id="main">
+<section class="banner banner--low dark">
+  <div class="hero__bg"><img src="assets/img/hero-hills.jpg" srcset="assets/img/m/hero-hills.jpg 675w, assets/img/l/hero-hills.jpg 900w, assets/img/hero-hills.jpg 1440w" sizes="100vw" width="1920" height="1440" alt="" style="object-position:50% 40%" fetchpriority="high"></div>
+  <div class="shade"></div>
+  <div class="banner__in"><div><h1 class="t1">Plan Your Trip</h1><p>We are here to help you book, customise, or just answer questions.</p></div></div>
+</section>
+
+<section class="sec" id="request" aria-labelledby="h-ask"><div class="ask">
+  <div class="ask__top"><h2 class="t4" id="h-ask" data-in="up">Let’s Start Planning</h2><p data-in="up">Tell us where, when and how many of you. We will come back with the price and what is still open.</p></div>
+    <form class="form" data-ask novalidate aria-label="Trip request">
+      <div class="f"><label for="f-name">First Name</label><input id="f-name" name="name" type="text" autocomplete="given-name" placeholder="Enter your name" aria-describedby="e-name"><p class="err" id="e-name">Please tell us your name.</p></div>
+      <div class="f"><label for="f-email">Mail Address (optional)</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="Enter your mail address" aria-describedby="e-email"><p class="err" id="e-email">That mail address does not look complete.</p></div>
+      <div class="f"><label for="f-from">Arriving</label><input id="f-from" name="from" type="date"></div>
+      <div class="f"><label for="f-to">Departing</label><input id="f-to" name="to" type="date" aria-describedby="e-to"><p class="err" id="e-to">This date is before the first one.</p></div>
+      <div class="f"><label for="f-phone">Phone Number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="Enter your phone number" aria-describedby="e-phone"><p class="err" id="e-phone">Please add a number we can reach you on.</p></div>
+      <div class="f"><label for="f-guests">Guests</label><select id="f-guests" name="guests"><option>1 adult</option><option>2 adults</option><option>2 adults, 1 child</option><option>2 adults, 2 children</option><option>3 to 5 people</option><option>6 to 10 people</option><option>More than 10 people</option></select></div>
+      <div class="f f--all"><label for="f-trip">Where To</label><select id="f-trip" name="trip" data-trip-list data-first="Not sure yet, help me choose"><option value="">Not sure yet, help me choose</option></select><p data-hint hidden></p></div>
+      <div class="f f--all"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Write your needs..."></textarea></div>
+      <button class="form__go" type="submit">Submit Request</button>
+      <p class="form__alt">This opens WhatsApp with your request written out, ready to send. <button type="button" data-by-mail>Use email instead</button></p>
+      <div class="form__ok" role="status" tabindex="-1" hidden></div>
+      <noscript><p class="form__alt">This form needs JavaScript. You can also write to us on <a href="https://wa.me/233240978931">WhatsApp</a> or at <a href="mailto:TripsandVibesGh24@gmail.com">TripsandVibesGh24@gmail.com</a>.</p></noscript>
+    </form>
+</div></section>
+
+<section class="sec sec--0t" id="find-us" aria-labelledby="h-find"><div class="wrap">
+  <h2 class="sr" id="h-find">Find us</h2>
+  <div class="meet">
+    <div class="meet__l">
+      <div data-in="rise"><h3 class="t6">Talk To Us</h3><ul>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 2.500h3l1.500 4-2 1.500c.9 2.200 2.800 4.100 5 5l1.500-2 4 1.500v3c0 1-.8 1.700-1.700 1.600C8.500 16.500 3.500 11.500 2.900 4.200 2.800 3.300 3.300 2.500 4 2.500z"/></svg><a href="tel:+233240978931">024 097 8931</a></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 2.500h3l1.500 4-2 1.500c.9 2.200 2.800 4.100 5 5l1.500-2 4 1.500v3c0 1-.8 1.700-1.700 1.600C8.500 16.500 3.500 11.500 2.900 4.200 2.800 3.300 3.300 2.500 4 2.500z"/></svg><a href="tel:+233202228402">020 222 8402</a></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 2.500a7.300 7.300 0 0 0-6.200 11.200L2.700 17.300l3.700-1A7.300 7.300 0 1 0 10 2.500z"/><path d="M6.800 8.600h6.400M6.800 11.200h4.200"/></svg><a href="https://wa.me/233240978931" target="_blank" rel="noopener">Message us on WhatsApp</a></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 4.500h16v11H2zM2 5l8 6 8-6"/></svg><a href="mailto:TripsandVibesGh24@gmail.com">TripsandVibesGh24<wbr>@gmail.com</a></li></ul></div>
+      <div data-in="rise"><h3 class="t6">Meet The Bus</h3><ul>
+        <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" aria-hidden="true"><path d="M15 27S6 18.500 6 12a9 9 0 0 1 18 0c0 6.500-9 15-9 15z"/><circle cx="15" cy="12" r="3.200"/></svg><span>Accra Mall, Accra. Pickup point for our day trips.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="7.500"/><path d="M10 5.500V10l3 2"/></svg><span>Most day trips leave between 6 AM and 10 AM. Your exact time comes with your booking.</span></li></ul></div>
+    </div>
+    <div class="map"><iframe title="Map showing Accra Mall" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.1824%2C5.6152%2C-0.1634%2C5.6292&amp;layer=mapnik&amp;marker=5.62218%2C-0.17294"></iframe><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Accra+Mall" target="_blank" rel="noopener">Open In Maps<i class="arr"></i></a></div>
+  </div>
+</div></section>
+
+<section class="sec faq" aria-labelledby="h-faq"><div class="faq__in">
+  <h2 class="t4 mid" id="h-faq" data-in="up">Good To Know</h2>
+  <div class="faq__i is-open"><h3><button type="button" aria-expanded="true" aria-controls="q1"><span>How do I plan a trip with Trips &amp; Vibes?</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg></button></h3><div class="faq__a" id="q1"><div><p>Pick a trip, send us your dates on WhatsApp and pay the deposit to hold your seat. The balance is due before we travel. We sort the transport, the entry fees and the fun parts.</p></div></div></div>
+  <div class="faq__i"><h3><button type="button" aria-expanded="false" aria-controls="q2"><span>Can I make changes after I have booked?</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg></button></h3><div class="faq__a" id="q2"><div><p>Message us as early as you can on 024 097 8931 and we will tell you what is possible. Buses, rooms and flights are booked in advance, so the sooner we know, the better.</p></div></div></div>
+  <div class="faq__i"><h3><button type="button" aria-expanded="false" aria-controls="q3"><span>Are your guides part of the team?</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg></button></h3><div class="faq__a" id="q3"><div><p>Yes. We work as tour operators, guides and curators, so the people you message are the people who plan your day.</p></div></div></div>
+  <div class="faq__i"><h3><button type="button" aria-expanded="false" aria-controls="q4"><span>Can I come alone, or do I need a group?</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg></button></h3><div class="faq__a" id="q4"><div><p>Come solo. Come with your partner. Come with your friends. We run group trips on set dates, and private trips on yours.</p></div></div></div>
+  <div class="faq__i"><h3><button type="button" aria-expanded="false" aria-controls="q5"><span>What if I need help during the trip?</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg></button></h3><div class="faq__a" id="q5"><div><p>Speak to your host on the day, or call 024 097 8931 or 020 222 8402.</p></div></div></div>
+  <div class="faq__i"><h3><button type="button" aria-expanded="false" aria-controls="q6"><span>Do you only travel in Ghana?</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg></button></h3><div class="faq__a" id="q6"><div><p>No. We also run trips to Dubai, Nairobi, Morocco, Cape Town, Senegal, C&ocirc;te d&rsquo;Ivoire and Togo. See <a href="destinations.html#dates">what is coming up</a>.</p></div></div></div>
+</div></section>
+</main>
+
+<footer>
+  <section class="reach" aria-label="Contact">
+    <div class="pic pic--line reach__pic"><img src="assets/img/keta-food.jpg" srcset="assets/img/m/keta-food.jpg 675w, assets/img/l/keta-food.jpg 900w, assets/img/keta-food.jpg 1440w" sizes="(max-width:1199px) 100vw, 45vw" width="1920" height="1440" alt="" style="object-position:60% 45%" loading="lazy" decoding="async"><h2 class="t2">Let’s Connect</h2></div>
+    <dl>
+      <div class="go"><dt>Visit<i class="arr arr--l"></i></dt><dd><a href="plan.html#find-us">Accra Mall, Accra<br>Pickup point for our day trips</a></dd></div>
+      <div class="go"><dt>Write<i class="arr arr--l"></i></dt><dd><a href="mailto:TripsandVibesGh24@gmail.com">TripsandVibesGh24<wbr>@gmail.com</a><a href="https://wa.me/233240978931" target="_blank" rel="noopener">WhatsApp</a></dd></div>
+      <div class="go"><dt>Call<i class="arr arr--l"></i></dt><dd><a href="tel:+233240978931">024 097 8931</a><a href="tel:+233202228402">020 222 8402</a></dd></div>
+    </dl>
+  </section>
+
+  <div class="foot dark">
+    <div class="wrap">
+      <h2 class="t2" data-in="rise">Let’s Keep The Journey Going</h2>
+      <div class="foot__cols">
+        <div>
+          <img class="foot__logo" src="assets/img/logo-white.png" width="607" height="212" alt="Trips &amp; Vibes" loading="lazy">
+          <p>Group trips from Accra to the coast, the mountains and abroad. Travel more. Vibe more.</p>
+          <div class="foot__soc">
+            <a class="roll" href="https://www.tiktok.com/@trips_vibes01" target="_blank" rel="noopener"><span data-t="TikTok">TikTok</span></a>
+            <a class="roll" href="https://www.instagram.com/tripsandvibesgh" target="_blank" rel="noopener"><span data-t="Instagram">Instagram</span></a>
+            <a class="roll" href="https://wa.me/233240978931" target="_blank" rel="noopener"><span data-t="WhatsApp">WhatsApp</span></a>
+          </div>
+        </div>
+        <div>
+          <h3 class="up">Popular destinations</h3>
+          <div class="chips">
+            <a href="trip.html?trip=dubai">Dubai</a><a href="trip.html?trip=aqua-safari">Aqua Safari</a><a href="trip.html?trip=cape-coast">Cape Coast</a><a href="trip.html?trip=keta">Keta</a><a href="trip.html?trip=volta">Mount Gemi</a><a href="trip.html?trip=cape-town">Cape Town</a><a href="trip.html?trip=morocco-dubai">Morocco</a><a href="trip.html?trip=shai-hills">Shai Hills</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="up">Join our trip list</h3>
+          <p>Leave your mail address and hear about new dates first.</p>
+          <form class="sub" data-list novalidate>
+            <label class="sr" for="list-mail">Mail address</label>
+            <input id="list-mail" name="email" type="email" autocomplete="email" placeholder="Enter your mail address">
+            <button type="submit" aria-label="Send now"><i class="arr arr--m"></i></button>
+          </form>
+          <p><small data-note role="status">This opens WhatsApp with your request.</small></p>
+        </div>
+      </div>
+      <ul class="foot__nav">
+        <li><a class="roll" href="index.html"><span data-t="Home">Home</span></a></li>
+        <li><a class="roll" href="about.html"><span data-t="About Us">About Us</span></a></li>
+        <li><a class="roll" href="destinations.html"><span data-t="Destinations">Destinations</span></a></li>
+        <li><a class="roll" href="gallery.html"><span data-t="Gallery">Gallery</span></a></li>
+        <li><a class="roll" href="plan.html"><span data-t="Plan Your Trip">Plan Your Trip</span></a></li>
+      </ul>
+      <p class="foot__end">© <span data-year>2026</span> Trips &amp; Vibes. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/trips.js"></script>
+<script src="assets/js/pictures.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

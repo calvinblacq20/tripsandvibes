@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destinations &amp; Dates | Trips &amp; Vibes</title>
+<meta name="description" content="All our trips, dates and prices: Ghana day trips from GHS 680, beach weekends in Keta, and packages to Dubai, Morocco and Cape Town.">
+<meta name="theme-color" content="#1e1108">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trips &amp; Vibes">
+<meta property="og:title" content="Destinations &amp; Dates | Trips &amp; Vibes">
+<meta property="og:description" content="All our trips, dates and prices: Ghana day trips from GHS 680, beach weekends in Keta, and packages to Dubai, Morocco and Cape Town.">
+<meta property="og:image" content="assets/img/hero-hills.jpg">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<script>
+(function (r) {
+  var web = location.protocol !== 'file:';
+  r.classList.add('js');
+  if (web) ['jomolhari-400', 'anek-bangla-var'].forEach(function (n) {
+    var l = document.createElement('link');
+    l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = ''; l.href = 'assets/fonts/' + n + '.woff2';
+    document.head.appendChild(l);
+  });
+  try {
+    if (sessionStorage.getItem('tv-wipe')) {
+      sessionStorage.removeItem('tv-wipe');
+      if (!web || !('onpagereveal' in window)) r.classList.add('is-wiping');
+    }
+  } catch (e) { /* private mode */ }
+  /* If the site's own scripts never arrive, show everything that waits for them, and the plain list of trips */
+  addEventListener('load', function () {
+    if (r.classList.contains('is-ready')) return;
+    r.classList.remove('js');
+    document.querySelectorAll('noscript').forEach(function (n) {
+      var box = document.createElement('div');
+      box.innerHTML = n.textContent;
+      n.parentNode.replaceChild(box, n);
+    });
+  });
+})(document.documentElement);
+</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+
+<header class="head dark">
+  <a class="head__logo" href="index.html" aria-label="Trips &amp; Vibes, home"><img src="assets/img/logo-white.png" width="607" height="212" alt=""><img src="assets/img/logo-brown.png" width="607" height="212" alt=""></a>
+  <nav class="head__nav" aria-label="Main">
+    <a class="roll" href="index.html"><span data-t="Home">Home</span></a>
+    <a class="roll" href="about.html"><span data-t="About Us">About Us</span></a>
+    <a class="roll is-on" aria-current="page" href="destinations.html"><span data-t="Destinations">Destinations</span></a>
+    <a class="roll" href="gallery.html"><span data-t="Gallery">Gallery</span></a>
+  </nav>
+  <div class="head__end">
+    <a class="roll" href="plan.html"><span data-t="Plan Your Trip">Plan Your Trip</span></a>
+    <button class="burger" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu dark" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="menu__veil"></div>
+  <div class="menu__panel">
+    <button class="menu__x" type="button" aria-label="Close the menu"><i></i><i></i></button>
+    <ul>
+      <li><a class="menu__a" href="index.html"><i></i><span>Home</span></a></li>
+      <li><a class="menu__a" href="about.html"><i></i><span>About Us</span></a></li>
+      <li><a class="menu__a" aria-current="page" href="destinations.html"><i></i><span>Destinations</span></a></li>
+      <li><a class="menu__a" href="gallery.html"><i></i><span>Gallery</span></a></li>
+      <li><a class="menu__a" href="plan.html"><i></i><span>Plan Your Trip</span></a></li>
+    </ul>
+  </div>
+</div>
+
+<main id="main">
+<section class="banner dark">
+  <div class="hero__bg"><picture><source media="(max-width:809.98px)" srcset="assets/img/m/volta-gemi.jpg 900w, assets/img/volta-gemi.jpg 1440w" sizes="100vw"><img src="assets/img/hero-gemi.jpg" srcset="assets/img/m/hero-gemi.jpg 675w, assets/img/l/hero-gemi.jpg 900w, assets/img/hero-gemi.jpg 1440w" sizes="100vw" width="1920" height="1440" alt="" style="--p:50% 55%;object-position:50% 30%" fetchpriority="high"></picture></div>
+  <div class="shade"></div>
+  <div class="banner__in"><div><h1 class="t1">Destinations</h1><p>Day trips from Accra, weekends by the sea and holidays abroad.</p></div></div>
+</section>
+
+<section class="sec sec--0b" id="dates" aria-labelledby="h-dates"><div class="wrap">
+  <div class="bar"><h2 class="t2" id="h-dates" data-in="left">Next Departures</h2><a class="btn" href="plan.html" data-in="fade">Plan Your Trip<i class="arr"></i></a></div>
+  <ul class="next" data-dates></ul>
+  <noscript><p>Call or WhatsApp 024 097 8931 for our next dates.</p></noscript>
+</div></section>
+
+<section class="sec" aria-labelledby="h-all"><div class="wrap">
+  <div class="bar"><h2 class="t2" id="h-all" data-in="left">All Our Trips</h2>
+    <div class="picks up" role="group" aria-label="Show trips"><button type="button" data-kind="all" aria-pressed="true">All</button><button type="button" data-kind="ghana" aria-pressed="false">Ghana</button><button type="button" data-kind="abroad" aria-pressed="false">Abroad</button></div></div>
+  <div class="cards" data-all-trips></div>
+  <div class="more"><button type="button" class="lnk">Load More</button></div>
+  <noscript><p>Our trips: Dubai, Morocco and Dubai, Cape Town, Senegal and Côte d’Ivoire, Aqua Safari, Cape Coast and Kakum, Keta, Volta and Mount Gemi, Shai Hills and Akosombo, Aburi and Boti Falls, Accra city tour.</p></noscript>
+</div></section>
+
+<section class="cta" aria-label="From our posts">
+  <div class="cta__bg" data-drift="117"><img src="assets/img/hero-canoe.jpg" srcset="assets/img/m/hero-canoe.jpg 675w, assets/img/l/hero-canoe.jpg 900w, assets/img/hero-canoe.jpg 1440w" sizes="100vw" width="1920" height="1440" alt="" style="object-position:50% 42%" loading="lazy" decoding="async"></div>
+  <figure class="say" data-in="up"><span class="qm" aria-hidden="true">“</span><blockquote><p>Bring your squad or come solo and leave with new friends.</p></blockquote></figure>
+</section>
+</main>
+
+<footer>
+  <section class="reach" aria-label="Contact">
+    <div class="pic pic--line reach__pic"><img src="assets/img/hero-dune.jpg" srcset="assets/img/m/hero-dune.jpg 675w, assets/img/l/hero-dune.jpg 900w, assets/img/hero-dune.jpg 1440w" sizes="(max-width:1199px) 100vw, 45vw" width="1920" height="1440" alt="" style="object-position:50% 50%" loading="lazy" decoding="async"><h2 class="t2">Let’s Connect</h2></div>
+    <dl>
+      <div class="go"><dt>Visit<i class="arr arr--l"></i></dt><dd><a href="plan.html#find-us">Accra Mall, Accra<br>Pickup point for our day trips</a></dd></div>
+      <div class="go"><dt>Write<i class="arr arr--l"></i></dt><dd><a href="mailto:TripsandVibesGh24@gmail.com">TripsandVibesGh24<wbr>@gmail.com</a><a href="https://wa.me/233240978931" target="_blank" rel="noopener">WhatsApp</a></dd></div>
+      <div class="go"><dt>Call<i class="arr arr--l"></i></dt><dd><a href="tel:+233240978931">024 097 8931</a><a href="tel:+233202228402">020 222 8402</a></dd></div>
+    </dl>
+  </section>
+
+  <div class="foot dark">
+    <div class="wrap">
+      <h2 class="t2" data-in="rise">Let’s Keep The Journey Going</h2>
+      <div class="foot__cols">
+        <div>
+          <img class="foot__logo" src="assets/img/logo-white.png" width="607" height="212" alt="Trips &amp; Vibes" loading="lazy">
+          <p>Group trips from Accra to the coast, the mountains and abroad. Travel more. Vibe more.</p>
+          <div class="foot__soc">
+            <a class="roll" href="https://www.tiktok.com/@trips_vibes01" target="_blank" rel="noopener"><span data-t="TikTok">TikTok</span></a>
+            <a class="roll" href="https://www.instagram.com/tripsandvibesgh" target="_blank" rel="noopener"><span data-t="Instagram">Instagram</span></a>
+            <a class="roll" href="https://wa.me/233240978931" target="_blank" rel="noopener"><span data-t="WhatsApp">WhatsApp</span></a>
+          </div>
+        </div>
+        <div>
+          <h3 class="up">Popular destinations</h3>
+          <div class="chips">
+            <a href="trip.html?trip=dubai">Dubai</a><a href="trip.html?trip=aqua-safari">Aqua Safari</a><a href="trip.html?trip=cape-coast">Cape Coast</a><a href="trip.html?trip=keta">Keta</a><a href="trip.html?trip=volta">Mount Gemi</a><a href="trip.html?trip=cape-town">Cape Town</a><a href="trip.html?trip=morocco-dubai">Morocco</a><a href="trip.html?trip=shai-hills">Shai Hills</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="up">Join our trip list</h3>
+          <p>Leave your mail address and hear about new dates first.</p>
+          <form class="sub" data-list novalidate>
+            <label class="sr" for="list-mail">Mail address</label>
+            <input id="list-mail" name="email" type="email" autocomplete="email" placeholder="Enter your mail address">
+            <button type="submit" aria-label="Send now"><i class="arr arr--m"></i></button>
+          </form>
+          <p><small data-note role="status">This opens WhatsApp with your request.</small></p>
+        </div>
+      </div>
+      <ul class="foot__nav">
+        <li><a class="roll" href="index.html"><span data-t="Home">Home</span></a></li>
+        <li><a class="roll" href="about.html"><span data-t="About Us">About Us</span></a></li>
+        <li><a class="roll" href="destinations.html"><span data-t="Destinations">Destinations</span></a></li>
+        <li><a class="roll" href="gallery.html"><span data-t="Gallery">Gallery</span></a></li>
+        <li><a class="roll" href="plan.html"><span data-t="Plan Your Trip">Plan Your Trip</span></a></li>
+      </ul>
+      <p class="foot__end">© <span data-year>2026</span> Trips &amp; Vibes. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/trips.js"></script>
+<script src="assets/js/pictures.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
