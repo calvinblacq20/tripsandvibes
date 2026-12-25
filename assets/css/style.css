@@ -14,7 +14,7 @@
   --sans:"Anek Bangla","Segoe UI",system-ui,sans-serif;
   --pad:40px; --sec:150px; --max:1530px;
   color-scheme:light;
-  --tog:cubic-bezier(.44,0,.56,1);
+  --tog:cubic-bezier(.44,0,.56,1); --ease:ease; --even:linear;
   /* Springs. The bezier is the fallback, the linear() curve is the real one. */
   --e180:cubic-bezier(.17,.84,.32,1); --t180:1.19s;
   --e100:cubic-bezier(.17,.84,.32,1); --t100:2.26s;
@@ -31,6 +31,10 @@
     --eslide:linear(0,.1729,.357,.5007,.6116,.6985,.7655,.8176,.8584,.89,.9145,.9335,.9483,.9599,.9688,.9757,.9812,.9854,.9886,.9912,.9931,.9947,.9958,.9968,1);
     --eline:linear(0,.0598,.1865,.3387,.4868,.6145,.7225,.8056,.87,.9169,.9491,.9715,.9861,.9949,1.0001,1.0027,1.0038,1.004,1.0036,1.0031,1.0025,1.0019,1);
     --enudge:linear(0,.0962,.2949,.5001,.6792,.8113,.9038,.9603,.9929,1.0083,1.0138,1.014,1.0117,1.0087,1.0059,1.0036,1.002,1.0009,1);
+    /* The three plain curves, point by point. Written the short way, Safari 27.3 can hold them still while the page scrolls. */
+    --tog:linear(0,.0044,.0183,.0422,.077,.1231,.1806,.2488,.3266,.4114,.5,.5886,.6734,.7512,.8194,.8769,.923,.9578,.9817,.9956,1);
+    --ease:linear(0,.0557,.171,.3279,.4846,.6167,.7213,.8024,.8647,.9119,.9469,.9717,.9881,.9972,1);
+    --even:linear(0,.25,.5,.75,1);
   }
 }
 
@@ -100,7 +104,7 @@ a:hover>.arr::before,a:hover>.arr::after,button:hover>.arr::before,button:hover>
 /* 4 Header and menu ------------------------------------------------------- */
 .head{position:fixed;inset:0 0 auto;z-index:50;height:73px;padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:30px;color:#fff;padding-right:calc(var(--pad) + var(--sbw,0px));transition:height .4s var(--tog),background-color .45s ease,box-shadow .45s ease,color .25s ease}
 .head__logo{position:relative;display:block;width:152px;height:53px;transition:width .4s var(--tog),height .4s var(--tog)}
-.head__logo img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .25s ease}
+.head__logo img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .25s var(--ease)}
 .head__logo img:last-child{opacity:0}
 .head__nav{display:flex;gap:34px}
 .head__nav a{position:relative}
@@ -182,8 +186,9 @@ html.is-locked,html.is-locked body{overflow:hidden} html.is-locked body{padding-
 .book .btn{margin-top:30px;min-width:210px}
 
 .tick{overflow:hidden;border-block:1px solid var(--sand);margin-top:44px}
-.tick__run{display:flex;width:max-content;animation:tick 46s linear infinite}
-.tick:hover .tick__run{animation-play-state:paused}
+.tick__run{display:flex;width:max-content;animation:tick 46s var(--even) infinite} .tick__run.is-off{animation-play-state:paused}
+/* only for a real mouse: after a tap a phone would keep the strip still */
+@media (hover:hover){.tick:hover .tick__run{animation-play-state:paused}}
 .tick ul{display:flex;flex:none;align-items:center}
 .tick li{display:flex;align-items:center;gap:10px;padding:36px 45px;font-family:var(--serif);font-size:32px;line-height:42px;letter-spacing:normal;color:var(--brown);white-space:nowrap}
 .tick li::before,.dash::before{content:"";flex:none;width:26px;height:1px;background:currentColor}
@@ -429,34 +434,38 @@ html.is-locked,html.is-locked body{overflow:hidden} html.is-locked body{padding-
 @keyframes inL{from{opacity:0;transform:translateX(-323px)}} @keyframes inR{from{opacity:0;transform:translateX(323px)}}
 @keyframes inU{from{opacity:0;transform:translateY(100px)}} @keyframes rise40{from{opacity:0;transform:translateY(40px)}} @keyframes inF{from{opacity:0}}
 @keyframes lineL{from{opacity:0;transform:translateX(-323px)}to{opacity:.8}} @keyframes lineR{from{opacity:0;transform:translateX(323px)}to{opacity:.8}}
-@media (prefers-reduced-motion:no-preference){
-  html{scroll-behavior:smooth}
-  .duo h1 span:nth-child(1){animation:inL var(--t100) var(--e100) .2s both} .duo h1 span:nth-child(2){animation:inR var(--t100) var(--e100) .6s both}
-  .duo::before,.banner__in::before{animation:lineL var(--t200) var(--e200) 1s both} .duo::after,.banner__in::after{animation:lineR var(--t200) var(--e200) 1.3s both}
-  .proof,.hero__cta,.banner h1,.banner p{animation:inU var(--t200) var(--e200) .2s both} .hero__cta{animation-delay:.9s} .proof{animation-delay:.6s} .banner p{animation-delay:.4s}
-  .down{animation:inF var(--t100) var(--e100) .8s both}
+/* a. When a page opens */
+.duo h1 span:nth-child(1){animation:inL var(--t100) var(--e100) .2s both} .duo h1 span:nth-child(2){animation:inR var(--t100) var(--e100) .6s both}
+.duo::before,.banner__in::before{animation:lineL var(--t200) var(--e200) 1s both} .duo::after,.banner__in::after{animation:lineR var(--t200) var(--e200) 1.3s both}
+.proof,.hero__cta,.banner h1,.banner p{animation:inU var(--t200) var(--e200) .2s both} .hero__cta{animation-delay:.9s} .proof{animation-delay:.6s} .banner p{animation-delay:.4s}
+.down{animation:inF var(--t100) var(--e100) .8s both}
+/* b. When something scrolls into view */
+.js [data-in]{opacity:0;transition:opacity var(--t180) var(--e180) var(--d,.2s),transform var(--t180) var(--e180) var(--d,.2s)}
+.js [data-in="up"]{transform:translateY(100px)} .js [data-in="rise"]{transform:translateY(40px)}
+.js [data-in="left"]{transform:translateX(-280px)} .js [data-in="card"]{transform:translateX(-216px)}
+.js [data-in="left"],.js [data-in="card"],.js [data-in="fade"]{transition-duration:var(--t100);transition-timing-function:var(--e100)}
+.js [data-in].is-in{opacity:1;transform:none}
+.js .time__r::before{transform:scaleX(0);transition:transform var(--tline) var(--eline) .6s} .js .time__r>i{transform:scaleY(0);transition:transform var(--tline) var(--eline) 2.1s} .js .time__r::after{opacity:0;transition:opacity .4s var(--ease) 1.1s}
+.js .time__r.is-in::before,.js .time__r.is-in>i{transform:none} .js .time__r.is-in::after{opacity:1}
+/* c. The same on a phone, where everything stands in one column: shorter moves, and nothing waits for a neighbour.
+      A phone has no mouse to make a photo grow, so there each photo settles into its frame, and the film opens up. */
+@media (max-width:809.98px){
+  .js :is([data-in],[data-settle],.trail .pic,.shot){opacity:0;transition:opacity var(--t180) var(--e180) .05s,transform var(--t180) var(--e180) .05s}
+  .js :is([data-in="up"],[data-settle]){transform:translateY(60px)} .js :is([data-in="rise"],.trail .pic,.shot){transform:translateY(40px)}
+  .js :is([data-in="left"],[data-in="card"]){transform:translateX(-110px)}
+  .js :is([data-in],[data-settle],.trail .pic,.shot).is-in{opacity:1;transform:none}
+  .js :is([data-in] .pic,.pic[data-settle],.trail .pic,.cta__bg,.reach__pic) img{transition:transform var(--t100) var(--e100)}
+  .js :is([data-in]:not(.is-in) .pic,:is(.pic[data-settle],.trail .pic,.cta__bg,.reach__pic):not(.is-in)) img{transform:scale(1.15)}
+  .js .trail__film{transition:transform var(--t100) var(--e100)} .js .trail__film:not(.is-in){transform:scale(.87)}
 }
-@media (min-width:810px) and (prefers-reduced-motion:no-preference){
-  .js [data-in]{opacity:0;transition:opacity var(--t180) var(--e180) var(--d,.2s),transform var(--t180) var(--e180) var(--d,.2s)}
-  .js [data-in="up"]{transform:translateY(100px)} .js [data-in="rise"]{transform:translateY(40px)}
-  .js [data-in="left"]{transform:translateX(-280px)} .js [data-in="card"]{transform:translateX(-216px)}
-  .js [data-in="left"],.js [data-in="card"],.js [data-in="fade"]{transition-duration:var(--t100);transition-timing-function:var(--e100)}
-  .js [data-in].is-in{opacity:1;transform:none}
-  .js .time__r::before{transform:scaleX(0);transition:transform var(--tline) var(--eline) .6s} .js .time__r>i{transform:scaleY(0);transition:transform var(--tline) var(--eline) 2.1s} .js .time__r::after{opacity:0;transition:opacity .4s ease 1.1s}
-  .js .time__r.is-in::before,.js .time__r.is-in>i{transform:none} .js .time__r.is-in::after{opacity:1}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
-  .tick{overflow-x:auto} .down i::before{animation:none}
-}
-/* Animations switched off: the film is already open, so its line of text can be read */
+/* d. The device asks for less motion: on big screens the film is then already open, so its line of text can be read */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (min-width:810px) and (prefers-reduced-motion:reduce){.trail{height:100vh} .trail__in{--p:1}}
-/* Page change: the next page wipes in from the right */
-@view-transition{navigation:auto}
+/* e. Page change: the next page wipes in from the right. Every page switches this on in its own head, because
+      a browser that only finds the switch in here has often shown the new page already, and skips the wipe. */
 ::view-transition-old(root){animation:none;z-index:0} ::view-transition-new(root){animation:wipe .4s cubic-bezier(.27,0,.51,1) both;mix-blend-mode:normal;z-index:1}
 @keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
 html.is-wiping body{animation:wipe .4s cubic-bezier(.27,0,.51,1) both}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none} html.is-wiping body{animation:none}}
 
 /* 11 Tablet --------------------------------------------------------------- */
 @media (max-width:1199.98px){
@@ -534,7 +543,7 @@ html.is-wiping body{animation:wipe .4s cubic-bezier(.27,0,.51,1) both}
   .trail__side{display:contents} .trail__side .pic{aspect-ratio:1/1.1} .trail__side--r .pic{order:3}
   .trail__film{order:2;grid-column:1/-1;position:relative;left:auto;top:auto;transform:none;width:auto;height:auto;margin-inline:-25px} .trail__film video{height:auto;aspect-ratio:4/4.4} .trail__film::before{opacity:0} .trail__film::after{inset:10px 10px auto;height:calc(100vw*1.1 - 20px)}
   .trail .say{order:4;grid-column:1/-1;position:static;max-width:none;opacity:1;transform:none;color:var(--brown);padding:6px 0 0} .trail__play{top:24px;right:24px}
-  .cta{height:auto;background:#fff;overflow:visible} .cta__bg{position:relative;top:0;height:225px;transform:none!important} .cta::before{bottom:auto;height:225px} .cta::after{inset:10px 10px auto;height:205px} .cta .say,.cta--pair .say{position:static;width:auto;height:auto;max-width:none;margin:0;color:var(--brown);padding:20px 25px 0} main>.cta:last-child .say{padding-bottom:var(--sec)}
+  .cta{height:auto;background:#fff;overflow:visible} .cta__bg{position:relative;top:0;height:225px;overflow:hidden;transform:none!important} .cta::before{bottom:auto;height:225px} .cta::after{inset:10px 10px auto;height:205px} .cta .say,.cta--pair .say{position:static;width:auto;height:auto;max-width:none;margin:0;color:var(--brown);padding:20px 25px 0} main>.cta:last-child .say{padding-bottom:var(--sec)}
   .cta__pair{display:none}
 
   .diary__run{margin-top:30px} .diary__c{width:calc(100vw - 70px);margin-inline:8px;padding:30px 22px 28px} .diary__c svg{width:30px;height:30px;margin-bottom:20px} .diary__c blockquote{padding:24px 0} .diary__c .up{margin-top:20px} .pager{margin-top:26px;gap:28px}
@@ -570,4 +579,4 @@ html:not(.js) .burger{visibility:hidden} html:not(.js) .faq__a{grid-template-row
 }
 /* shorter still: the answers in the booking bar stay in view, so the scroll mark makes room */
 @media (min-width:1200px) and (max-height:690px){.hero--home{--under:104px} .hero--home .down{display:none}}
-@media print{.head,.menu,.down{display:none} .js [data-in]{opacity:1!important;transform:none!important}}
+@media print{.head,.menu,.down{display:none} .js :is([data-in],[data-settle],.trail .pic,.shot){opacity:1!important;transform:none!important}}
