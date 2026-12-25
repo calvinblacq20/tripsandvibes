@@ -8,6 +8,7 @@
   const d = document, root = d.documentElement;
   const $ = (s, c = d) => c.querySelector(s);
   const $$ = (s, c = d) => Array.from(c.querySelectorAll(s));
+  /* "Reduce motion" is on. The site still moves then: only the large moves tied to scrolling on big screens stay off. */
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const roomy = matchMedia('(min-width: 810px)'), wide = matchMedia('(min-width: 1200px)');
   const TV = window.TV || { trips: [], departures: [], contact: {} };
@@ -94,10 +95,10 @@
     addEventListener('pageshow', e => { if (e.persisted && menu.classList.contains('is-open')) setMenu(false); });
   }
 
-  /* 3 Hero slideshow: one photo to the left every three seconds ----------- */
+  /* 3 Hero slideshow: one photo to the left every three seconds, while it is in sight */
   $$('.slides').forEach(track => {
     const n = track.children.length;
-    if (n < 2 || calm) return;
+    if (n < 2) return;
     const copy = track.children[0].cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
     track.append(copy);
@@ -107,7 +108,7 @@
     const rest = () => { track.style.transition = 'none'; i = 0; track.style.transform = 'translateX(0)'; track.getBoundingClientRect(); };
     track.addEventListener('transitionend', e => { if (e.target === track && i === n) rest(); });
     setInterval(() => {
-      if (d.hidden || !loaded(photos[(i % n) + 1])) return;
+      if (d.hidden || track.getBoundingClientRect().bottom < 0 || !loaded(photos[(i % n) + 1])) return;
       if (i >= n) rest();
       i += 1;
       track.style.transition = 'transform var(--tslide) var(--eslide)';
@@ -115,11 +116,11 @@
     }, 3000);
   });
 
-  /* 4 Things that arrive as you scroll (not on phones) -------------------- */
+  /* 4 Things that arrive as you scroll. From [data-settle] on they only do so on phones, see "Motion" in style.css */
   const arrive = 'IntersectionObserver' in window ? new IntersectionObserver(list => list.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('is-in'); arrive.unobserve(e.target); }
   }), { rootMargin: '0px 0px -5% 0px' }) : null;
-  const watch = c => $$('[data-in],.time__r', c).forEach(n => (arrive ? arrive.observe(n) : n.classList.add('is-in')));
+  const watch = c => $$('[data-in],.time__r,[data-settle],.trail .pic,.trail__film,.cta__bg,.reach__pic,.shot', c).forEach(n => (arrive ? arrive.observe(n) : n.classList.add('is-in')));
 
   /* 5 Springs tied to the scroll position --------------------------------- */
   const movers = [];
@@ -147,8 +148,19 @@
   addEventListener('load', wake);
 
   const scrollMotion = c => {
+    /* a. the ring of photos and planes */
+    $$('.orbit', c).forEach(el => {
+      const wheel = $('.orbit__wheel', el), go = spring(120, 30, 1);
+      movers.push(dt => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > innerHeight + 100) return false;
+        const s = go(clamp((innerHeight - r.top) / (innerHeight + r.height)) * 100 - 50, dt);
+        wheel.style.setProperty('--rot', s.x.toFixed(2) + 'deg');
+        return s.busy;
+      });
+    });
     if (calm) return;
-    /* a. photos inside a frame that drift against the scroll */
+    /* b. photos inside a frame that drift against the scroll */
     $$('[data-drift]', c).forEach(el => {
       const box = el.parentElement, go = spring(50, 30, 1), most = Number(el.dataset.drift) || 117;
       movers.push(dt => {
@@ -161,7 +173,7 @@
         return s.busy;
       });
     });
-    /* b. photos and text that settle into place */
+    /* c. photos and text that settle into place */
     $$('[data-settle]', c).forEach(el => {
       const go = spring(400, 60, 1), from = Number(el.dataset.settle);
       let y = 0;
@@ -175,7 +187,7 @@
         return s.busy;
       });
     });
-    /* c. two tilted photos that glide past each other */
+    /* d. two tilted photos that glide past each other */
     $$('[data-glide]', c).forEach(el => {
       const box = el.closest('section'), go = spring(400, 60, 1), [from, to] = el.dataset.glide.split(',').map(Number);
       movers.push(dt => {
@@ -187,14 +199,14 @@
         return s.busy;
       });
     });
-    /* d. the hero photo moves at half speed */
+    /* e. the hero photo moves at half speed */
     $$('.hero__bg', c).forEach(el => {
       movers.push(() => {
         el.style.transform = roomy.matches && scrollY < innerHeight * 1.2 ? `translate3d(0,${(scrollY * 0.5).toFixed(1)}px,0)` : '';
         return false;
       });
     });
-    /* e. the film that opens up to fill the screen */
+    /* f. the film that opens up to fill the screen */
     $$('.trail', c).forEach(el => {
       const inner = $('.trail__in', el), go = spring(400, 60, 1);
       movers.push(dt => {
@@ -206,22 +218,11 @@
         return s.busy;
       });
     });
-    /* f. the ring of photos and planes */
-    $$('.orbit', c).forEach(el => {
-      const wheel = $('.orbit__wheel', el), go = spring(120, 30, 1);
-      movers.push(dt => {
-        const r = el.getBoundingClientRect();
-        if (r.bottom < -100 || r.top > innerHeight + 100) return false;
-        const s = go(clamp((innerHeight - r.top) / (innerHeight + r.height)) * 100 - 50, dt);
-        wheel.style.setProperty('--rot', s.x.toFixed(2) + 'deg');
-        return s.busy;
-      });
-    });
   };
 
   /* 6 Numbers: every digit is a column that rolls up to its place in one second */
   const digits = n => { if (!n) return [0, 1, 0]; const s = Math.min(n, 4), a = []; for (let k = 0; k <= s; k += 1) a.push(Math.round(n * k / s)); return a; };
-  if (!calm && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add('is-in'); } }), { threshold: 0.2 });
     $$('[data-count]').forEach(el => {
       const n = el.dataset.count;
@@ -231,11 +232,11 @@
     });
   }
 
-  /* 7 Moving strip of names ---------------------------------------------- */
+  /* 7 Moving strip of names: it rests while it is out of sight ------------- */
   $$('.tick__run').forEach(run => {
-    if (calm) return;
-    const one = run.children[0], half = Math.max(1, Math.ceil(innerWidth / one.offsetWidth));
+    const one = run.children[0], half = Math.max(1, Math.ceil(innerWidth / (one.offsetWidth || innerWidth)));
     for (let k = 1; k < half * 2; k += 1) { const twin = one.cloneNode(true); twin.setAttribute('aria-hidden', 'true'); run.append(twin); }
+    if (arrive) new IntersectionObserver(l => run.classList.toggle('is-off', !l[l.length - 1].isIntersecting)).observe(run.parentElement);
   });
 
   /* 8 The film ------------------------------------------------------------ */
@@ -247,7 +248,7 @@
     const play = () => { const p = v.play(); if (p) p.catch(() => {}); };
     ['play', 'pause'].forEach(e => v.addEventListener(e, paint));
     b.addEventListener('click', () => { byHand = true; if (v.paused) play(); else v.pause(); });
-    if (!calm && 'IntersectionObserver' in window) new IntersectionObserver(l => l.forEach(e => {
+    if ('IntersectionObserver' in window) new IntersectionObserver(l => l.forEach(e => {
       if (e.isIntersecting) { if (!byHand) play(); } else if (!v.paused) v.pause();
     }), { threshold: 0.15 }).observe(v);
     paint();
@@ -420,9 +421,9 @@
       reel.parentElement.addEventListener('pointerdown', e => { x0 = e.clientX; });
       addEventListener('pointerup', e => { if (x0 === null) return; const by = e.clientX - x0; x0 = null; if (Math.abs(by) > 50) { hold = 1; to(i + (by < 0 ? 1 : -1)); } });
       addEventListener('pointercancel', () => { x0 = null; });
-      if (!calm) setInterval(() => {
-        const im = $('img', reel.children[(i + 1) % dots.length]);
-        if (hold || d.hidden || reel.getBoundingClientRect().top > innerHeight * 1.5) return;
+      setInterval(() => {
+        const im = $('img', reel.children[(i + 1) % dots.length]), r = reel.getBoundingClientRect();
+        if (hold || d.hidden || r.top > innerHeight * 1.5 || r.bottom < 0) return;
         if (loaded(im)) to(i + 1); else warm(im);
       }, 4000);
     }
@@ -749,7 +750,7 @@
 
   /* 18 Page change for browsers (and double-clicked files) without view
         transitions: the next page still wipes in from the right. ------------- */
-  if (!calm && !('onpagereveal' in window && location.protocol !== 'file:')) {
+  if (!('onpagereveal' in window && location.protocol !== 'file:')) {
     d.addEventListener('click', e => {
       const a = e.target.closest('a[href]');
       if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
